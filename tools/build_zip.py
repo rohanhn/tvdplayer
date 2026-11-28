@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Đóng gói addon thành file zip cài được trong Kodi (Install from zip file).
 
-    python3 tools/build_zip.py          → dist/plugin.video.tvdplayer-<phiên bản>.zip
+    python3 tools/build_zip.py          → dist/TVDPlayer-public-<phiên bản>.zip
 """
 import os
 import re
@@ -28,7 +28,7 @@ def main():
     ver = version()
     out_dir = os.path.join(ROOT, "dist")
     os.makedirs(out_dir, exist_ok=True)
-    out = os.path.join(out_dir, "%s-%s.zip" % (ADDON_ID, ver))
+    out = os.path.join(out_dir, "TVDPlayer-public-%s.zip" % ver)
     n = 0
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for base, dirs, files in os.walk(SRC):

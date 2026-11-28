@@ -26,7 +26,7 @@ Phát nguyên file gốc (1080p / 4K, mkv / mp4), không chuyển mã.
   phát. Bản sao có giới hạn dung lượng và tự dọn sau 7 ngày.
 
 ## Cài đặt
-1. Tải file `plugin.video.tvdplayer-<phiên bản>.zip` ở trang **[Releases](../../releases)**.
+1. Tải file `TVDPlayer-public-<phiên bản>.zip` ở trang **[Releases](../../releases)**.
 2. Kodi → **Cài đặt → Hệ thống → Add-ons** → bật **Nguồn không xác định** (Unknown sources).
 3. **Add-ons → Cài từ file zip** (Install from zip file) → chọn file vừa tải.
 4. Khởi động lại Kodi (để chạy service proxy). Addon nằm ở **Add-ons → Add-ons video → TVDPlayer**.
@@ -58,7 +58,7 @@ Lỗi thường gặp: **[docs/loi-thuong-gap.md](docs/loi-thuong-gap.md)**
 ## Phát triển
 ```bash
 python3 tests/run_all.py        # toàn bộ test – Kodi, Google, Telegram đều giả lập, không cần mạng
-python3 tools/build_zip.py      # → dist/plugin.video.tvdplayer-<phiên bản>.zip
+python3 tools/build_zip.py      # → dist/TVDPlayer-public-<phiên bản>.zip
 ```
 CI (GitHub Actions) chạy test trên Python 3.8 (Kodi 19/20) và 3.11 (Kodi 21). Đẩy tag `v1.0.0` thì CI tự tạo Release
 kèm file zip. Cấu trúc mã: [docs/kien-truc.md](docs/kien-truc.md).
