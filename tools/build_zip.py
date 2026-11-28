@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Đóng gói addon thành file zip cài được trong Kodi (Install from zip file).
 
-    python3 tools/build_zip.py          → dist/plugin.video.gdrivelink-<phiên bản>.zip
+    python3 tools/build_zip.py          → dist/plugin.video.tvdplayer-<phiên bản>.zip
 """
 import os
 import re
@@ -9,7 +9,7 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ADDON_ID = "plugin.video.gdrivelink"
+ADDON_ID = "plugin.video.tvdplayer"
 SRC = os.path.join(ROOT, ADDON_ID)
 SKIP_DIRS = {"__pycache__", ".git", ".idea", ".vscode"}
 SKIP_EXT = (".pyc", ".pyo", ".log", ".tmp")

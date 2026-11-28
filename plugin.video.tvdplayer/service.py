@@ -25,10 +25,10 @@ from resources.lib.oauth import OAuth
 from resources.lib.storage import Store
 from resources.lib.proxy import StreamProxy
 
-PROP = "gdrivelink.proxy_port"
-PROP_CACHE = "gdrivelink.cache_used"      # service báo dung lượng cache cho menu
-PROP_RESCAN = "gdrivelink.cache_rescan"   # main đặt khi vừa xoá cache
-PROP_TOKEN = "gdrivelink.api_token"       # mã để plugin gọi lệnh nội bộ (/api/...)
+PROP = "tvdplayer.proxy_port"
+PROP_CACHE = "tvdplayer.cache_used"      # service báo dung lượng cache cho menu
+PROP_RESCAN = "tvdplayer.cache_rescan"   # main đặt khi vừa xoá cache
+PROP_TOKEN = "tvdplayer.api_token"       # mã để plugin gọi lệnh nội bộ (/api/...)
 
 TG = {"svc": None}
 PF = {"p": None}
@@ -90,7 +90,7 @@ def periodic_cleanup():
             keep.add(m.group(1))
     except Exception:  # noqa: BLE001
         pass
-    folder = (addon.getSetting("copy_folder") or "GDrive Link Player").strip()
+    folder = (addon.getSetting("copy_folder") or "TVDPlayer").strip()
     try:
         n, freed, total, deleted = cleanup.run(gdrive, oa.access_token(), folder, days, limit,
                                                keep_ids=keep, log=log)
@@ -175,7 +175,7 @@ def on_fail(file_id, rk, auth, qs, message):
         return
     _LAST_RESCUE[file_id] = time.time()
     import urllib.parse
-    url = "plugin://plugin.video.gdrivelink/?" + urllib.parse.urlencode(
+    url = "plugin://plugin.video.tvdplayer/?" + urllib.parse.urlencode(
         {"action": "copy_play", "id": file_id, "rk": rk, "name": qs.get("n", "")})
     log("bản gốc %s bị khoá tải → tự tạo bản sao và phát lại" % file_id, True)
     xbmc.executebuiltin("RunPlugin(%s)" % url)

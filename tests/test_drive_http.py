@@ -36,9 +36,9 @@ ok = 0
 def check(c, m):
     global ok; assert c, m; ok += 1; print("  OK", m)
 
-fid = gdrive.ensure_folder("TOK", "GDrive Link Player")
+fid = gdrive.ensure_folder("TOK", "TVDPlayer")
 q = urllib.parse.unquote(REQ[0][2]["q"])
-check(fid == "NEWFOLDER" and "name = 'GDrive Link Player'" in q and "'root' in parents" in q, "tìm thư mục ở gốc My Drive")
+check(fid == "NEWFOLDER" and "name = 'TVDPlayer'" in q and "'root' in parents" in q, "tìm thư mục ở gốc My Drive")
 check(REQ[1][0] == "POST" and json.loads(REQ[1][3])["mimeType"] == gdrive.FOLDER_MIME, "chưa có → tạo thư mục")
 check(REQ[0][4].get("Authorization") == "Bearer TOK", "gửi Bearer token")
 info = gdrive.copy_file("TOK", "SRC", "0-rk", "Tập 1.mkv", "NEWFOLDER")

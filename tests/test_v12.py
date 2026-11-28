@@ -18,8 +18,8 @@ LOG, DIR, INPUTS, YESNO = [], [], [], []
 SELECTS = []
 SETTINGS = {"api_key": "KEY", "use_api": "true", "use_proxy": "true", "subtitles": "true",
             "client_id": "cid", "client_secret": "csec", "copy_mode": "0",
-            "copy_folder": "GDrive Link Player", "copy_limit_gb": "500", "auto_clean": "true", "copy_days": "7"}
-WINPROPS = {"gdrivelink.proxy_port": "50000"}
+            "copy_folder": "TVDPlayer", "copy_limit_gb": "500", "auto_clean": "true", "copy_days": "7"}
+WINPROPS = {"tvdplayer.proxy_port": "50000"}
 
 
 def mod(n):
@@ -55,7 +55,7 @@ xa = mod("xbmcaddon")
 
 
 class Addon:
-    def getAddonInfo(self, k): return {"name": "GDrive Link Player", "profile": TMP}[k]
+    def getAddonInfo(self, k): return {"name": "TVDPlayer", "profile": TMP}[k]
     def setSetting(self, k, v):
         SETTINGS[k] = v
 
@@ -332,7 +332,7 @@ TG_FAKE = {}
 def run(query):
     del DIR[:]
     del LOG[:]
-    sys.argv = ["plugin://plugin.video.gdrivelink/", "1", query]
+    sys.argv = ["plugin://plugin.video.tvdplayer/", "1", query]
     sys.modules.pop("main", None)
     m = importlib.import_module("main")
     m.gauth.OAuth = FakeOAuth

@@ -38,6 +38,6 @@ Cách **nhập số điện thoại + mã** vẫn còn, nhưng với app bên th
 - Telegram công bố tài khoản Premium được tải "nhanh nhất có thể", nghĩa là tài khoản thường có thể bị giới hạn tốc độ.
 
 ## Dữ liệu được lưu ở đâu
-Phiên đăng nhập nằm trong `…/userdata/addon_data/plugin.video.gdrivelink/telegram.session` trên máy bạn. Ai có file này
+Phiên đăng nhập nằm trong `…/userdata/addon_data/plugin.video.tvdplayer/telegram.session` trên máy bạn. Ai có file này
 sẽ dùng được tài khoản Telegram của bạn, nên **đừng chia sẻ**. **Đăng xuất** trong Cài đặt → Telegram sẽ đăng xuất phiên
 trên Telegram và xoá file. Bạn cũng xem và đăng xuất được phiên "Kodi / TVDPlayer" trong app Telegram → Cài đặt → Thiết bị.

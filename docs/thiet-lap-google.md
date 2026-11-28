@@ -38,5 +38,5 @@ Lúc hết hạn và bạn bấm xem phim, addon hỏi **Đăng nhập lại** �
 Không phải chọn lại file JSON. Muốn bỏ hẳn bước này thì phải Publish app, khi đó Google yêu cầu điền thêm thông tin.
 
 ## Dữ liệu được lưu ở đâu
-Token đăng nhập nằm trong thư mục dữ liệu của addon trên máy bạn (`…/userdata/addon_data/plugin.video.gdrivelink/token.json`).
+Token đăng nhập nằm trong thư mục dữ liệu của addon trên máy bạn (`…/userdata/addon_data/plugin.video.tvdplayer/token.json`).
 **Đăng xuất** trong Cài đặt → Tài khoản Google sẽ thu hồi token và xoá file này.

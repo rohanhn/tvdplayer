@@ -74,7 +74,7 @@ tua lùi, xem lại đều mượt, và phim Google Drive đã có **đủ** tr�
 - Mặc định giới hạn **50 GB**. Vượt thì xoá phim **xem lâu nhất** trước. Phim **không xem lại sau 7 ngày** bị xoá.
   Addon kiểm tra lúc mở Kodi và mỗi 6 giờ. Phim đang phát không bao giờ bị xoá.
 - Luôn chừa trống ổ đĩa ít nhất 2 GB.
-- **Thư mục cache:** mặc định nằm trong thư mục dữ liệu của addon (trên Windows: ổ C, trong `%APPDATA%\Kodi\userdata\addon_data\plugin.video.gdrivelink\cache`).
+- **Thư mục cache:** mặc định nằm trong thư mục dữ liệu của addon (trên Windows: ổ C, trong `%APPDATA%\Kodi\userdata\addon_data\plugin.video.tvdplayer\cache`).
   Nếu ổ C ít chỗ, đổi trong Cài đặt → Bộ nhớ đệm → *Thư mục cache* rồi khởi động lại Kodi.
 - Dữ liệu là các mảnh `.blk`, **không phải file .mkv**. Chỉ xem được qua TVDPlayer.
 
@@ -91,7 +91,7 @@ Dùng khi mạng chậm hơn tốc độ phim (4K thường cần vài MB/s): me
 
 ## Bản sao khi phim Google Drive bị khoá tải
 Google tạm khoá file khi có quá nhiều người tải. Google không công bố thời gian mở lại. Khi đã đăng nhập Google, phim
-**bạn bấm xem** mà bị khoá sẽ được sao **đúng phim đó** (không bao giờ cả thư mục) vào thư mục `GDrive Link Player`
+**bạn bấm xem** mà bị khoá sẽ được sao **đúng phim đó** (không bao giờ cả thư mục) vào thư mục `TVDPlayer`
 trong My Drive, rồi phát bản sao. Lần sau xem lại sẽ dùng bản sao cũ.
 
 | Cài đặt → Tài khoản Google | Mặc định |
@@ -100,7 +100,7 @@ trong My Drive, rồi phát bản sao. Lần sau xem lại sẽ dùng bản sao 
 | Dung lượng tối đa cho bản sao | 500 GB. Vượt thì xoá bản sao **cũ nhất** trước |
 | Tự xoá bản sao cũ / Giữ tối đa | Bật / 7 ngày |
 
-- Dọn dẹp **xoá vĩnh viễn** (Thùng rác vẫn tính dung lượng) và **chỉ** trong thư mục `GDrive Link Player`.
+- Dọn dẹp **xoá vĩnh viễn** (Thùng rác vẫn tính dung lượng) và **chỉ** trong thư mục `TVDPlayer`.
   Đừng để file riêng vào thư mục này.
 - Menu **Bản sao trong Drive của tôi**: dung lượng, tuổi từng bản, *Dọn dẹp ngay*, menu ngữ cảnh → xoá từng bản.
 - Google có thể **từ chối tạo bản sao** khi file đang bị khoá. Khi đó chỉ còn cách chờ. Addon nhớ file bị khoá trong

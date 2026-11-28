@@ -9,7 +9,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ADDON = os.path.join(os.path.dirname(HERE), "plugin.video.gdrivelink")
+ADDON = os.path.join(os.path.dirname(HERE), "plugin.video.tvdplayer")
 TESTS = ["run_tests.py", "test_proxy.py", "test_v12.py", "test_drive_http.py", "test_service.py",
          "test_quota_fix.py", "test_cache.py", "test_tg.py", "test_prefetch.py"]
 

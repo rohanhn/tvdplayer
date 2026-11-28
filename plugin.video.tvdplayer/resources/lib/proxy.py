@@ -135,7 +135,7 @@ class StreamProxy(object):
 
         self.server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
         self.server.daemon_threads = True
-        self.thread = threading.Thread(target=self.server.serve_forever, name="gdrivelink-proxy")
+        self.thread = threading.Thread(target=self.server.serve_forever, name="tvdplayer-proxy")
         self.thread.daemon = True
         self.thread.start()
         return self.server.server_address[1]

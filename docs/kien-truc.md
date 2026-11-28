@@ -1,7 +1,7 @@
 # Kiến trúc (cho người phát triển)
 
 ```
-plugin.video.gdrivelink/
+plugin.video.tvdplayer/
 ├── addon.xml              # id, phiên bản, 2 điểm mở rộng: pluginsource (main.py) + service (service.py)
 ├── main.py                # giao diện: menu, danh sách, hộp thoại, đăng nhập. Chạy mỗi lần bấm (sub-interpreter ngắn)
 ├── service.py             # chạy nền suốt phiên Kodi: proxy, bộ nhớ đệm, Telegram, tải trước, dọn dẹp định kỳ
@@ -34,7 +34,7 @@ plugin.video.gdrivelink/
   sub-interpreter của Kodi và làm Kodi crash (`_asyncio.pyd`). `service.py` chặn `_asyncio` (dùng bản thuần Python) và
   dùng `SelectorEventLoop`. Test `run_tests.py` kiểm tra điều này.
 - Giao diện gọi service qua `http://127.0.0.1:<port>/api/<lệnh>` với header `X-Token`. Port và token nằm trong
-  Window property `gdrivelink.proxy_port` / `gdrivelink.api_token`.
+  Window property `tvdplayer.proxy_port` / `tvdplayer.api_token`.
 - Python 3.8 (Kodi 19/20) là mức tối thiểu. CI chạy test trên 3.8 và 3.11.
 - `vendor/telethon/crypto/libssl.py` là bản **viết lại**: tìm libcrypto của Python trong Kodi và chép dữ liệu nhanh.
   Khi cập nhật Telethon, nhớ giữ file này.

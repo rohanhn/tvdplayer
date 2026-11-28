@@ -212,7 +212,7 @@ def root():
     if cache_enabled():
         action_item("Tải trước vào máy [COLOR gray](tiến độ, xem phim đã tải)[/COLOR]", "DefaultAddonsUpdates.png",
                     action="prefetch_list")
-        used = xbmcgui.Window(10000).getProperty("gdrivelink.cache_used")
+        used = xbmcgui.Window(10000).getProperty("tvdplayer.cache_used")
         used = diskcache.gb(int(used)) if used.isdigit() else "?"
         action_item("Bộ nhớ đệm trên máy: %s / %d GB [COLOR gray](bấm để xoá)[/COLOR]" % (used, cache_gb()),
                     "DefaultHardDisk.png", action="cache_clear")
@@ -443,7 +443,7 @@ def cache_clear():
     if m:
         c._active[m.group(1)] = 1
     n = run_with_progress("Đang xoá bộ nhớ đệm...", c.clear)
-    xbmcgui.Window(10000).setProperty("gdrivelink.cache_rescan", "1")
+    xbmcgui.Window(10000).setProperty("tvdplayer.cache_rescan", "1")
     notify("Đã xoá %d phim khỏi bộ nhớ đệm (giải phóng %s)" % (n, diskcache.gb(used - c.used())))
     xbmc.executebuiltin("Container.Refresh")
 
@@ -460,7 +460,7 @@ class TgError(Exception):
 
 def tg_api(action, timeout=90, **q):
     win = xbmcgui.Window(10000)
-    port, token = win.getProperty("gdrivelink.proxy_port"), win.getProperty("gdrivelink.api_token")
+    port, token = win.getProperty("tvdplayer.proxy_port"), win.getProperty("tvdplayer.api_token")
     if not port or not token:
         raise TgError("Service của addon chưa chạy. Khởi động lại Kodi.")
     import urllib.request
@@ -690,7 +690,7 @@ def proxy_url(file_id, rk, name, auth=False):
     """Link qua proxy nội bộ (service.py). Trả về None nếu proxy không chạy."""
     if ADDON.getSetting("use_proxy") == "false":
         return None
-    port = xbmcgui.Window(10000).getProperty("gdrivelink.proxy_port")
+    port = xbmcgui.Window(10000).getProperty("tvdplayer.proxy_port")
     if not port:
         xbmc.log("[%s] proxy chưa chạy, phát trực tiếp" % ADDON_NAME, xbmc.LOGWARNING)
         return None
@@ -825,7 +825,7 @@ def make_copy(oa, file_id, rk, name):
     """Sao đúng phim đang bấm xem vào thư mục riêng trong My Drive."""
     xbmc.log("[%s] bắt đầu tạo bản sao cho %s (%s)" % (ADDON_NAME, name or file_id, file_id), xbmc.LOGINFO)
     token = fresh_token(oa)
-    folder_name = (ADDON.getSetting("copy_folder") or "GDrive Link Player").strip()
+    folder_name = (ADDON.getSetting("copy_folder") or "TVDPlayer").strip()
     limit = limit_bytes()
     incoming = int(gdrive.get_metadata(file_id, rk, api_key()).get("size") or 0)
     if incoming > limit:
@@ -1126,7 +1126,7 @@ def run_cleanup():
     if not oa.logged_in():
         notify("Chưa đăng nhập Google.")
         return
-    folder_name = (ADDON.getSetting("copy_folder") or "GDrive Link Player").strip()
+    folder_name = (ADDON.getSetting("copy_folder") or "TVDPlayer").strip()
     try:
         token = oa.access_token()
         n, freed, total, deleted = run_with_progress(

@@ -51,7 +51,7 @@ xbmcaddon = mod("xbmcaddon")
 
 class Addon:
     def getAddonInfo(self, k):
-        return {"name": "GDrive Link Player", "profile": TMP}[k]
+        return {"name": "TVDPlayer", "profile": TMP}[k]
 
     def setSetting(self, k, v):
         SETTINGS[k] = v
@@ -197,7 +197,7 @@ gdrive.download_small = lambda *a: open(a[-1], "w").write("1\n") and a[-1]
 def run(query):
     del DIR[:]
     del LOG[:]
-    sys.argv = ["plugin://plugin.video.gdrivelink/", "1", query]
+    sys.argv = ["plugin://plugin.video.tvdplayer/", "1", query]
     if "main" in sys.modules:
         del sys.modules["main"]
     m = importlib.import_module("main")
@@ -231,6 +231,18 @@ check(P("hello") is None, "từ chối chữ linh tinh")
 
 # 1.6.1: phần giao diện KHÔNG được nạp asyncio (phần C của nó làm Kodi crash trong sub-interpreter)
 check("asyncio" not in sys.modules and "_asyncio" not in sys.modules, "plugin không nạp asyncio")
+
+# Bản chia sẻ (plugin.video.tvdplayer) phải cài được song song với bản cá nhân (plugin.video.gdrivelink):
+# không được còn tên cũ trong code (Window property, plugin://, thư mục bản sao…)
+_old = []
+for _base, _dirs, _files in os.walk(ADDON_DIR):
+    _dirs[:] = [d for d in _dirs if d not in ("vendor", "__pycache__")]
+    for _f in _files:
+        if _f.endswith((".py", ".xml")):
+            _txt = open(os.path.join(_base, _f), encoding="utf-8").read()
+            if "gdrivelink" in _txt or "GDrive Link Player" in _txt:
+                _old.append(_f)
+check(not _old, "không còn tên/mã addon cũ trong code: %s" % _old)
 
 # 2. Root menu
 print("root")
@@ -277,7 +289,7 @@ url, h = gdrive.stream_url("X" * 20, "0-abc", "K", True)
 check(h == {"X-Goog-Drive-Resource-Keys": "XXXXXXXXXXXXXXXXXXXX/0-abc"}, "header resource key")
 
 # 6b. Có proxy đang chạy → phát qua 127.0.0.1
-WINPROPS["gdrivelink.proxy_port"] = "51234"
+WINPROPS["tvdplayer.proxy_port"] = "51234"
 run("?action=play&id=%s&rk=0-abc&name=a.mkv" % ("G" * 20))
 r = [l for l in LOG if l[0] == "resolved"][0]
 check(r[2] == "http://127.0.0.1:51234/stream/%s/video.mkv?rk=0-abc&n=a.mkv" % ("G" * 20), "phát qua proxy nội bộ")

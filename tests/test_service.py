@@ -8,7 +8,7 @@ class P:
     def isPlaying(self): return True
     def getPlayingFile(self): return "http://127.0.0.1:5/stream/PLAYING/video.mkv?a=1"
 x.Player = P
-S = {"client_id": "c", "client_secret": "s", "copy_days": "7", "auto_clean": "true", "copy_limit_gb": "500", "copy_folder": "GDrive Link Player"}
+S = {"client_id": "c", "client_secret": "s", "copy_days": "7", "auto_clean": "true", "copy_limit_gb": "500", "copy_folder": "TVDPlayer"}
 class A:
     def getAddonInfo(self, k): return {"profile": TMP}[k]
     def getSetting(self, k): return S.get(k, "")

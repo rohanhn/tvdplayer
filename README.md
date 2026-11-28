@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="plugin.video.gdrivelink/resources/icon.png" width="128" alt="TVDPlayer">
+  <img src="plugin.video.tvdplayer/resources/icon.png" width="128" alt="TVDPlayer">
 </p>
 
 # TVDPlayer
@@ -26,7 +26,7 @@ Phát nguyên file gốc (1080p / 4K, mkv / mp4), không chuyển mã.
   phát. Bản sao có giới hạn dung lượng và tự dọn sau 7 ngày.
 
 ## Cài đặt
-1. Tải file `plugin.video.gdrivelink-<phiên bản>.zip` ở trang **[Releases](../../releases)**.
+1. Tải file `plugin.video.tvdplayer-<phiên bản>.zip` ở trang **[Releases](../../releases)**.
 2. Kodi → **Cài đặt → Hệ thống → Add-ons** → bật **Nguồn không xác định** (Unknown sources).
 3. **Add-ons → Cài từ file zip** (Install from zip file) → chọn file vừa tải.
 4. Khởi động lại Kodi (để chạy service proxy). Addon nằm ở **Add-ons → Add-ons video → TVDPlayer**.
@@ -43,7 +43,7 @@ Hướng dẫn đầy đủ: **[docs/huong-dan-su-dung.md](docs/huong-dan-su-dun
 Lỗi thường gặp: **[docs/loi-thuong-gap.md](docs/loi-thuong-gap.md)**
 
 ## Yêu cầu
-- Kodi 19 (Matrix) trở lên, Windows / Linux / Android / macOS. Đã chạy thực tế trên **Kodi 20.1 / Windows 11**.
+- Kodi 19 (Matrix) trở lên, Windows / Linux / Android / macOS. Đã dùng thực tế trên **Kodi 20.1 / Windows 11** (bản phát triển cùng mã nguồn).
 - Telegram: Kodi cần dùng được OpenSSL để giải mã (log ghi `giải mã AES bằng OpenSSL`). Ở một số nơi mạng chặn Telegram,
   khi đó cần VPN hoặc proxy.
 - Fshare: addon **VietmediaF** (đã nhập tài khoản Fshare). Torrent: addon **Elementum**.
@@ -58,13 +58,12 @@ Lỗi thường gặp: **[docs/loi-thuong-gap.md](docs/loi-thuong-gap.md)**
 ## Phát triển
 ```bash
 python3 tests/run_all.py        # toàn bộ test – Kodi, Google, Telegram đều giả lập, không cần mạng
-python3 tools/build_zip.py      # → dist/plugin.video.gdrivelink-<phiên bản>.zip
+python3 tools/build_zip.py      # → dist/plugin.video.tvdplayer-<phiên bản>.zip
 ```
-CI (GitHub Actions) chạy test trên Python 3.8 (Kodi 19/20) và 3.11 (Kodi 21). Đẩy tag `v1.7.0` thì CI tự tạo Release
+CI (GitHub Actions) chạy test trên Python 3.8 (Kodi 19/20) và 3.11 (Kodi 21). Đẩy tag `v1.0.0` thì CI tự tạo Release
 kèm file zip. Cấu trúc mã: [docs/kien-truc.md](docs/kien-truc.md).
 
-Mã addon là `plugin.video.gdrivelink` (tên cũ "GDrive Link Player"). Mã này được giữ nguyên để người đang dùng nâng cấp
-không mất dữ liệu.
+Mã addon: `plugin.video.tvdplayer`.
 
 ## Giấy phép
 [MIT](LICENSE). Thư viện đi kèm trong `resources/lib/vendor/` giữ giấy phép riêng: Telethon (MIT), pyaes (MIT), rsa

@@ -212,7 +212,7 @@ class TgService(object):
     def start(self):
         if not self.configured():
             return False
-        self.thread = threading.Thread(target=self._run, name="gdrivelink-telegram")
+        self.thread = threading.Thread(target=self._run, name="tvdplayer-telegram")
         self.thread.daemon = True
         self.thread.start()
         self._ready.wait(30)
