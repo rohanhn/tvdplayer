@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.gdrivelink"
+       name="TVDPlayer"
+       version="1.7.0"
+       provider-name="TVDPlayer">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="main.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="vi_VN">Xem phim từ link Google Drive, Telegram, Fshare, torrent</summary>
+        <summary lang="en_GB">Play videos from Google Drive, Telegram, Fshare and torrent links</summary>
+        <description lang="vi_VN">Dán link Google Drive (file/thư mục), Telegram (video, thread, nhóm), Fshare (qua VietmediaF) hoặc magnet/.torrent (qua Elementum) để xem trên Kodi. Proxy nội bộ chống treo khi pause/stop, bộ nhớ đệm trên ổ đĩa, tải trước, tự sao phim bị Google khoá tải vào Drive của bạn, lưu link và Yêu thích.</description>
+        <description lang="en_GB">Paste a Google Drive file/folder link, a Telegram video/thread/group link, an Fshare link (via VietmediaF) or a magnet/.torrent (via Elementum) and play it in Kodi. Local proxy, disk cache, prefetch, auto-copy of quota-locked Drive files, saved links and favourites.</description>
+        <disclaimer lang="vi_VN">Addon chỉ là trình phát. Bạn tự chịu trách nhiệm về quyền sử dụng nội dung mình mở.</disclaimer>
+        <disclaimer lang="en_GB">This add-on is only a player. You are responsible for having the right to access the content you open.</disclaimer>
+        <platform>all</platform>
+        <license>MIT</license>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>

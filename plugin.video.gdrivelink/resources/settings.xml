@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings>
+    <category label="Tài khoản Google">
+        <setting type="lsep" label="Đăng nhập 1 lần: addon dùng tài khoản này để mở thư mục, phát phim và tự sao phim bị khoá tải"/>
+        <setting type="action" label="Đăng nhập Google (chọn file client_secret...json)" action="RunPlugin(plugin://plugin.video.gdrivelink/?action=login)"/>
+        <setting type="action" label="Đăng xuất Google" action="RunPlugin(plugin://plugin.video.gdrivelink/?action=logout)"/>
+        <setting type="lsep" label="Bản sao trong Drive của bạn"/>
+        <setting id="copy_mode" type="enum" label="Khi bấm xem phim" values="Chỉ tạo bản sao khi file gốc bị khoá tải|Luôn tạo bản sao trước khi xem" default="0"/>
+        <setting id="copy_limit_gb" type="number" label="Dung lượng tối đa cho bản sao (GB)" default="500"/>
+        <setting id="auto_clean" type="bool" label="Tự xoá bản sao cũ" default="true"/>
+        <setting id="copy_days" type="number" label="Giữ bản sao tối đa (ngày)" default="7"/>
+        <setting type="action" label="Dọn dẹp ngay" action="RunPlugin(plugin://plugin.video.gdrivelink/?action=cleanup)"/>
+    </category>
+    <category label="Telegram">
+        <setting type="lsep" label="THỬ NGHIỆM – xem video từ link t.me bằng tài khoản Telegram của bạn"/>
+        <setting type="lsep" label="Lấy api_id / api_hash: my.telegram.org → API development tools → tạo app"/>
+        <setting id="tg_api_id" type="text" label="api_id (số)" default=""/>
+        <setting id="tg_api_hash" type="text" option="hidden" label="api_hash" default=""/>
+        <setting type="lsep" label="Mạng chặn Telegram? Bật VPN cho cả máy, hoặc nhập proxy (giống trong app Telegram)"/>
+        <setting id="tg_proxy" type="enum" label="Proxy" values="Không dùng|MTProxy|SOCKS5" default="0"/>
+        <setting id="tg_proxy_host" type="text" label="Máy chủ (hoặc dán nguyên link tg://proxy?...)" default="" visible="!eq(-1,0)"/>
+        <setting id="tg_proxy_port" type="number" label="Cổng" default="0" visible="!eq(-2,0)"/>
+        <setting id="tg_proxy_secret" type="text" label="Secret (MTProxy)" default="" visible="eq(-3,1)"/>
+        <setting id="tg_proxy_user" type="text" label="Tên đăng nhập (SOCKS5, nếu có)" default="" visible="eq(-4,2)"/>
+        <setting id="tg_proxy_pass" type="text" option="hidden" label="Mật khẩu (SOCKS5, nếu có)" default="" visible="eq(-5,2)"/>
+        <setting id="tg_parallel" type="slider" label="Số yêu cầu tải song song (thử 2–8 nếu chậm)" default="4" range="1,1,12" option="int"/>
+        <setting type="action" label="Đăng nhập Telegram" action="RunPlugin(plugin://plugin.video.gdrivelink/?action=tg_login)"/>
+        <setting type="action" label="Đăng xuất Telegram" action="RunPlugin(plugin://plugin.video.gdrivelink/?action=tg_logout)"/>
+    </category>
+    <category label="Bộ nhớ đệm">
+        <setting type="lsep" label="Lưu phim đã xem trên ổ đĩa: xem lại, tua, pause không phải tải lại từ Google"/>
+        <setting id="cache_enabled" type="bool" label="Bật bộ nhớ đệm" default="true"/>
+        <setting id="cache_gb" type="number" label="Dung lượng tối đa (GB)" default="50"/>
+        <setting id="cache_days" type="number" label="Xoá phim không xem lại sau (ngày)" default="7"/>
+        <setting id="cache_path" type="folder" option="writeable" label="Thư mục cache (để trống = thư mục của addon; đổi xong khởi động lại Kodi)" default=""/>
+        <setting type="action" label="Xoá toàn bộ bộ nhớ đệm" action="RunPlugin(plugin://plugin.video.gdrivelink/?action=cache_clear)"/>
+    </category>
+    <category label="Nâng cao">
+        <setting type="lsep" label="Thường không cần chỉnh"/>
+        <setting type="action" label="Nhập lại file client_secret...json" action="RunPlugin(plugin://plugin.video.gdrivelink/?action=import_client)"/>
+        <setting id="client_id" type="text" label="OAuth Client ID (tự điền khi chọn file JSON)" default=""/>
+        <setting id="client_secret" type="text" option="hidden" label="OAuth Client secret" default=""/>
+        <setting id="api_key" type="text" label="API key (chỉ dùng khi KHÔNG đăng nhập)" default=""/>
+        <setting id="copy_folder" type="text" label="Thư mục chứa bản sao trong My Drive (giữ tên cũ để không mất bản sao đã có)" default="GDrive Link Player"/>
+        <setting id="subtitles" type="bool" label="Tự gắn phụ đề cùng tên trong thư mục" default="true"/>
+        <setting id="use_proxy" type="bool" label="Phát qua proxy nội bộ (chống treo khi pause/stop)" default="true"/>
+        <setting id="use_api" type="bool" label="Dùng Drive API (tắt = chỉ dùng đường không chính thức)" default="true"/>
+    </category>
+</settings>

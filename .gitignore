@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Bản đóng gói
+dist/
+*.zip
+
+# Log / dữ liệu cá nhân khi thử nghiệm – KHÔNG đưa lên GitHub
+*.log
+kodi_crashlog*
+kodi_stacktrace*
+token.json
+telegram.session
+client_secret*.json
+tg_user.json
+
+# Editor / hệ điều hành
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
